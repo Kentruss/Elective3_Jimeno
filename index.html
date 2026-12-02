@@ -257,61 +257,7 @@
         );
       }
 
-      /* ---- Result card: frames a screenshot as a labeled artifact, matching the dark aesthetic ---- */
-      .result-card {
-        width: 100%;
-        max-width: 640px;
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        background: #101010;
-        border-radius: 4px;
-        overflow: hidden;
-        text-align: left;
-        transition: border-color 0.3s ease;
-      }
-      .result-card:hover {
-        border-color: rgba(255, 255, 255, 0.15);
-      }
-      .result-card__bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 14px 18px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      }
-      .result-card__label {
-        font-size: 11px;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #8a8a8a;
-      }
-      .result-card__score {
-        font-size: 11px;
-        letter-spacing: 0.06em;
-        color: #d4d4d4;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 100px;
-        padding: 3px 10px;
-      }
-      .result-card__img-wrap {
-        background: #050505;
-        display: flex;
-        justify-content: center;
-        padding: 4px;
-      }
-      .result-card__img-wrap img {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-      .result-card__note {
-        padding: 12px 18px 16px;
-        font-size: 12px;
-        color: #6b6b6b;
-        font-weight: 300;
-        line-height: 1.6;
-      }
-
-      /* ---- Laboratory Card UI Overhaul ---- */
+      /* ---- Card grid (used by Quiz, Laboratory and Exam) ---- */
       .lab-card {
         display: flex;
         flex-direction: column;
@@ -333,7 +279,7 @@
       .lab-card__preview {
         position: relative;
         width: 100%;
-        aspect-ratio: 4 / 3; /* Gives a large, consistent rectangular preview area */
+        aspect-ratio: 4 / 3;
         background: #050505;
         overflow: hidden;
         border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -367,6 +313,10 @@
         object-fit: cover;
         pointer-events: none;
         filter: grayscale(10%) brightness(0.9);
+      }
+      /* Keeps the top of screenshots (title + score) visible in the thumbnail */
+      .lab-card__preview--top img {
+        object-position: top;
       }
       .lab-card__footer {
         display: flex;
@@ -405,6 +355,29 @@
         transform: rotate(-45deg);
       }
 
+      /* ---- Exam grid: centers the cards ---- */
+      .exam-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 24px;
+        max-width: 64rem;
+        margin: 0 auto;
+      }
+      .exam-grid .lab-card {
+        width: 100%;
+      }
+      @media (min-width: 768px) {
+        .exam-grid .lab-card {
+          width: calc(50% - 12px);
+        }
+      }
+      @media (min-width: 1024px) {
+        .exam-grid .lab-card {
+          width: calc(33.333% - 16px);
+        }
+      }
+
       .skill-row {
         display: flex;
         align-items: baseline;
@@ -425,6 +398,90 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #6b6b6b;
+      }
+
+      /* ---- Image / PDF preview popup ---- */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(0, 0, 0, 0.88);
+        backdrop-filter: blur(12px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .lightbox.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .lightbox__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        max-width: min(1100px, 100%);
+        max-height: 100%;
+        transform: scale(0.96);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .lightbox.open .lightbox__inner {
+        transform: scale(1);
+      }
+      .lightbox__img {
+        max-width: 100%;
+        max-height: calc(100vh - 140px);
+        object-fit: contain;
+        background: #050505;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+      }
+      .lightbox__frame {
+        display: none;
+        width: min(1000px, calc(100vw - 48px));
+        height: calc(100vh - 140px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        background: #fff;
+      }
+      .lightbox.is-pdf .lightbox__frame {
+        display: block;
+      }
+      .lightbox.is-pdf .lightbox__img {
+        display: none;
+      }
+      .lightbox__bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #8a8a8a;
+      }
+      .lightbox__close {
+        position: fixed;
+        top: 20px;
+        right: 24px;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        background: transparent;
+        color: #b8b8b8;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .lightbox__close:hover {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.4);
       }
     </style>
   </head>
@@ -608,60 +665,146 @@
     <!-- ====== PAGE: QUIZ ====== -->
     <div class="page" id="page-quiz">
       <div
-        class="max-w-7xl mx-auto px-8 w-full pt-32 pb-20 flex items-start justify-center"
+        class="max-w-7xl mx-auto px-8 w-full pt-32 pb-20"
         style="min-height: 100vh"
       >
-        <div class="text-center w-full max-w-3xl">
+        <div class="text-center w-full mb-12">
           <h2
             class="reveal font-serif text-3xl md:text-5xl font-light text-neutral-200 mb-4"
           >
             Quiz
           </h2>
-          <div
-            class="reveal reveal-d1 w-10 h-px bg-neutral-700 mx-auto mb-10"
-          ></div>
+          <div class="reveal reveal-d1 w-10 h-px bg-neutral-700 mx-auto"></div>
+        </div>
 
-          <div class="flex flex-col gap-6 items-center reveal reveal-d2">
-            <div class="result-card">
-              <div class="result-card__bar">
-                <span class="result-card__label">Quiz 1</span>
-                <span class="result-card__score">19 / 20</span>
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto reveal reveal-d2"
+        >
+          <!-- Quiz 1 -->
+          <a href="quiz1.png" target="_blank" class="lab-card">
+            <div class="lab-card__preview lab-card__preview--top">
+              <img src="quiz1.png" alt="Quiz 1 result" loading="lazy" />
+            </div>
+            <div class="lab-card__footer">
+              <div class="text-left">
+                <span class="lab-card__title">Quiz 1</span>
+                <span class="lab-card__sub">Score 19 / 20</span>
               </div>
-              <div class="result-card__img-wrap">
-                <img src="quiz1.png" alt="Quiz 1 result" />
+              <div class="lab-card__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
               </div>
             </div>
+          </a>
 
-            <div class="result-card">
-              <div class="result-card__bar">
-                <span class="result-card__label">Quiz 2</span>
-                <span class="result-card__score">20 / 20</span>
+          <!-- Quiz 2 -->
+          <a href="quiz2.png" target="_blank" class="lab-card">
+            <div class="lab-card__preview lab-card__preview--top">
+              <img src="quiz2.png" alt="Quiz 2 result" loading="lazy" />
+            </div>
+            <div class="lab-card__footer">
+              <div class="text-left">
+                <span class="lab-card__title">Quiz 2</span>
+                <span class="lab-card__sub">Score 20 / 20</span>
               </div>
-              <div class="result-card__img-wrap">
-                <img src="quiz2.png" alt="Quiz 2 result" />
+              <div class="lab-card__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
               </div>
             </div>
+          </a>
 
-            <div class="result-card">
-              <div class="result-card__bar">
-                <span class="result-card__label">Quiz 3</span>
-                <span class="result-card__score">20 / 20</span>
+          <!-- Quiz 3 -->
+          <a href="quiz3.png" target="_blank" class="lab-card">
+            <div class="lab-card__preview lab-card__preview--top">
+              <img src="quiz3.png" alt="Quiz 3 result" loading="lazy" />
+            </div>
+            <div class="lab-card__footer">
+              <div class="text-left">
+                <span class="lab-card__title">Quiz 3</span>
+                <span class="lab-card__sub">Score 20 / 20</span>
               </div>
-              <div class="result-card__img-wrap">
-                <img src="quiz3.png" alt="Quiz 3 result" />
+              <div class="lab-card__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
               </div>
             </div>
+          </a>
 
-            <div class="result-card">
-              <div class="result-card__bar">
-                <span class="result-card__label">Long Quiz</span>
-                <span class="result-card__score">39 / 40</span>
+          <!-- Quiz 4 -->
+          <a href="quiz4.png" target="_blank" class="lab-card">
+            <div class="lab-card__preview lab-card__preview--top">
+              <img src="quiz4.png" alt="Quiz 4 result" loading="lazy" />
+            </div>
+            <div class="lab-card__footer">
+              <div class="text-left">
+                <span class="lab-card__title">Quiz 4</span>
+                <span class="lab-card__sub">Score 16 / 25</span>
               </div>
-              <div class="result-card__img-wrap">
-                <img src="longquiz.png" alt="Long quiz result" />
+              <div class="lab-card__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
               </div>
             </div>
-          </div>
+          </a>
+
+          <!-- Part 2 Quiz -->
+          <a href="part2quiz.png" target="_blank" class="lab-card">
+            <div class="lab-card__preview lab-card__preview--top">
+              <img src="part2quiz.png" alt="Part 2 Quiz result" loading="lazy" />
+            </div>
+            <div class="lab-card__footer">
+              <div class="text-left">
+                <span class="lab-card__title">Part 2 Quiz</span>
+                <span class="lab-card__sub">Score 30 / 30</span>
+              </div>
+              <div class="lab-card__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- Prelim Long Quiz -->
+          <a href="longquiz.png" target="_blank" class="lab-card">
+            <div class="lab-card__preview lab-card__preview--top">
+              <img src="longquiz.png" alt="Prelim long quiz result" loading="lazy" />
+            </div>
+            <div class="lab-card__footer">
+              <div class="text-left">
+                <span class="lab-card__title">Prelim Long Quiz</span>
+                <span class="lab-card__sub">Score 39 / 40</span>
+              </div>
+              <div class="lab-card__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- Midterm Long Quiz -->
+          <a href="midtermlongquiz.png" target="_blank" class="lab-card">
+            <div class="lab-card__preview lab-card__preview--top">
+              <img src="midtermlongquiz.png" alt="Midterm long quiz result" loading="lazy" />
+            </div>
+            <div class="lab-card__footer">
+              <div class="text-left">
+                <span class="lab-card__title">Midterm Long Quiz</span>
+                <span class="lab-card__sub">Score 31 / 45</span>
+              </div>
+              <div class="lab-card__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </div>
+            </div>
+          </a>
         </div>
       </div>
     </div>
@@ -681,14 +824,12 @@
           <div class="reveal reveal-d1 w-10 h-px bg-neutral-700 mx-auto"></div>
         </div>
 
-        <!-- 3-Column Grid Layout for larger, cleaner cards -->
         <div
           class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto reveal reveal-d2"
         >
           <!-- Lab 1 -->
           <a href="Lab1-Elective3.pdf" target="_blank" class="lab-card">
             <div class="lab-card__preview">
-              <!-- Hidden parameters in URL to strip PDF toolbars for a cleaner glimpse -->
               <iframe
                 src="Lab1-Elective3.pdf"
                 loading="lazy"
@@ -701,16 +842,7 @@
                 <span class="lab-card__sub">PDF Document</span>
               </div>
               <div class="lab-card__icon">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M7 17L17 7M7 7h10v10" />
                 </svg>
               </div>
@@ -732,16 +864,7 @@
                 <span class="lab-card__sub">PDF Document</span>
               </div>
               <div class="lab-card__icon">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M7 17L17 7M7 7h10v10" />
                 </svg>
               </div>
@@ -751,7 +874,6 @@
           <!-- Lab 3 -->
           <a href="Lab3.png" target="_blank" class="lab-card">
             <div class="lab-card__preview">
-              <!-- For images, <img> is naturally responsive and clipped by the wrapper -->
               <img src="Lab3.png" alt="Lab 3 thumbnail" />
             </div>
             <div class="lab-card__footer">
@@ -760,16 +882,7 @@
                 <span class="lab-card__sub">Image File</span>
               </div>
               <div class="lab-card__icon">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M7 17L17 7M7 7h10v10" />
                 </svg>
               </div>
@@ -782,38 +895,66 @@
     <!-- ====== PAGE: EXAM ====== -->
     <div class="page" id="page-exam">
       <div
-        class="max-w-7xl mx-auto px-8 w-full pt-32 pb-20 flex items-start justify-center"
+        class="max-w-7xl mx-auto px-8 w-full pt-32 pb-20"
         style="min-height: 100vh"
       >
-        <div class="text-center w-full max-w-3xl">
+        <div class="text-center w-full mb-12">
           <h2
             class="reveal font-serif text-3xl md:text-5xl font-light text-neutral-200 mb-4"
           >
             Exam
           </h2>
-          <div
-            class="reveal reveal-d1 w-10 h-px bg-neutral-700 mx-auto mb-10"
-          ></div>
+          <div class="reveal reveal-d1 w-10 h-px bg-neutral-700 mx-auto"></div>
+        </div>
 
-          <div class="flex flex-col gap-6 items-center reveal reveal-d2">
-            <!-- Wrapped the result card in an <a> tag so it's clickable to open the full image -->
-            <a
-              href="Prelim Exam.jpg"
-              target="_blank"
-              class="result-card"
-              style="text-decoration: none; color: inherit; cursor: pointer"
-            >
-              <div class="result-card__bar">
-                <span class="result-card__label">Prelim Exam</span>
-                <span class="result-card__score">Click to open</span>
+        <div class="exam-grid reveal reveal-d2">
+          <!-- Prelim Exam -->
+          <a href="Prelim Exam.jpg" target="_blank" class="lab-card">
+            <div class="lab-card__preview lab-card__preview--top">
+              <img src="Prelim Exam.jpg" alt="Prelim Exam result" loading="lazy" />
+            </div>
+            <div class="lab-card__footer">
+              <div class="text-left">
+                <span class="lab-card__title">Prelim Exam</span>
+                <span class="lab-card__sub">Image File</span>
               </div>
-              <div class="result-card__img-wrap">
-                <img src="Prelim Exam.jpg" alt="Prelim Exam result" />
+              <div class="lab-card__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
               </div>
-            </a>
+            </div>
+          </a>
 
-            <!-- If you have more, copy the .result-card block above and paste it here -->
-          </div>
+          <!-- Midterm Exam -->
+          <a href="Midterm Exam.png" target="_blank" class="lab-card">
+            <div class="lab-card__preview lab-card__preview--top">
+              <img src="Midterm Exam.png" alt="Midterm Exam result" loading="lazy" />
+            </div>
+            <div class="lab-card__footer">
+              <div class="text-left">
+                <span class="lab-card__title">Midterm Exam</span>
+                <span class="lab-card__sub">Score 65 / 70</span>
+              </div>
+              <div class="lab-card__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== IMAGE / PDF PREVIEW POPUP ====== -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox__close" id="lightboxClose" aria-label="Close preview">×</button>
+      <div class="lightbox__inner">
+        <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+        <iframe class="lightbox__frame" id="lightboxFrame" title="Document preview"></iframe>
+        <div class="lightbox__bar">
+          <span id="lightboxTitle"></span>
         </div>
       </div>
     </div>
@@ -854,6 +995,60 @@
         menuBtn.classList.remove("open");
         mobileMenu.classList.remove("open");
       }
+
+      /* ---- Image / PDF preview popup ---- */
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxFrame = document.getElementById("lightboxFrame");
+      const lightboxTitle = document.getElementById("lightboxTitle");
+
+      function openLightbox(src, title) {
+        const isPdf = /\.pdf($|[?#])/i.test(src);
+        lightbox.classList.toggle("is-pdf", isPdf);
+        if (isPdf) {
+          lightboxFrame.src = src;
+          lightboxImg.removeAttribute("src");
+        } else {
+          lightboxImg.src = src;
+          lightboxImg.alt = title;
+          lightboxFrame.src = "about:blank";
+        }
+        lightboxTitle.textContent = title;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open", "is-pdf");
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxFrame.src = "about:blank";
+        document.body.style.overflow = "";
+      }
+
+      document
+        .querySelectorAll(
+          "#page-quiz .lab-card, #page-laboratory .lab-card, #page-exam .lab-card"
+        )
+        .forEach((card) => {
+          card.addEventListener("click", (e) => {
+            e.preventDefault();
+            openLightbox(
+              card.getAttribute("href"),
+              card.querySelector(".lab-card__title").textContent
+            );
+          });
+        });
+
+      document
+        .getElementById("lightboxClose")
+        .addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
 
       function switchPage(pageName) {
         document.querySelectorAll(".page").forEach((p) => {
